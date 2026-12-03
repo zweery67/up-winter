@@ -1,0 +1,64 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Админ — PIZZARIO</title><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/admin.css"></head><body>
+    <header class="header"><div class="container header-inner">
+    <a href="index.html" class="logo">PIZZA<span>RIO</span><i>.</i></a>
+    <nav class="navigation" id="navigation" style="display:flex">
+    <a href="admin.html" class="nav-link active">Заказы</a>
+    <a href="admin.html#users" class="nav-link">Пользователи</a>
+    <a href="admin.html#pizzas" class="nav-link">Меню</a>
+    <a href="admin.html#promos" class="nav-link">Промокоды</a>
+    </nav>
+    <div class="header-actions">
+    <a href="index.html" class="account-link"><span class="account-icon">♙</span><span id="adminName">—</span></a>
+    <a href="index.html" class="cart-button"><span>На сайт</span></a>
+    </div>
+    </div></header>
+    
+    <main>
+    <section class="page-heading"><div class="container"><span class="eyebrow">ПАНЕЛЬ УПРАВЛЕНИЯ</span><h1>Админ-панель</h1><p>Заказы, пользователи, меню и промокоды.</p></div></section>
+    
+    <section class="container" style="margin-bottom:60px">
+      <div class="admin-tabs">
+        <button class="admin-tab active" data-tab="orders">Заказы</button>
+        <button class="admin-tab" data-tab="users">Пользователи</button>
+        <button class="admin-tab" data-tab="pizzas">Меню</button>
+        <button class="admin-tab" data-tab="promos">Промокоды</button>
+      </div>
+    
+      <div class="admin-panel" id="panel-orders">
+        <div class="admin-toolbar">
+          <select id="ordersFilter">
+            <option value="">Все статусы</option>
+            <option value="new">Новые</option>
+            <option value="cooking">Готовятся</option>
+            <option value="delivering">В пути</option>
+            <option value="done">Доставлены</option>
+            <option value="cancelled">Отменены</option>
+          </select>
+          <button class="btn btn-outline" id="refreshOrders">Обновить</button>
+        </div>
+        <div id="adminOrders" class="admin-list"></div>
+      </div>
+    
+      <div class="admin-panel" id="panel-users" hidden>
+        <div id="adminUsers" class="admin-list"></div>
+      </div>
+    
+      <div class="admin-panel" id="panel-pizzas" hidden>
+        <div id="adminPizzas" class="admin-list"></div>
+      </div>
+    
+      <div class="admin-panel" id="panel-promos" hidden>
+        <form id="promoCreateForm" class="admin-toolbar">
+          <input id="newPromoCode" placeholder="Код, напр. SUMMER20" required>
+          <input id="newPromoDiscount" type="number" min="1" max="90" placeholder="Скидка, %" required style="max-width:150px">
+          <button class="btn btn-primary" type="submit">Создать</button>
+          <span id="promoCreateMsg" class="muted"></span>
+        </form>
+        <div id="adminPromos" class="admin-list"></div>
+      </div>
+    </section>
+    </main>
+    
+    <script src="js/main.js"></script>
+    <script src="js/admin.js"></script>
+    </body></html>

@@ -1,0 +1,249 @@
+.builder-layout {
+    display: grid;
+    grid-template-columns: 1.2fr .8fr; /* Левая часть шире для большой пиццы */
+    gap: 35px;
+    align-items: start;
+    margin-bottom: 60px;
+  }
+  
+  /* --- СЦЕНА С ПИЦЦЕЙ --- */
+  .pizza-stage {
+    background: var(--cream);
+    border-radius: 24px;
+    padding: 50px 30px; /* Большие отступы, чтобы пицце было куда расти */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: sticky;
+    top: 105px;
+    min-height: 650px; /* Увеличили высоту для запаса */
+    overflow: visible; /* Разрешаем картинке выходить за границы при scale */
+  }
+  
+  /* Контейнер для кликов и самой пиццы */
+  .pizza-click-area {
+    position: relative;
+    width: min(100%, 520px); /* Увеличили базовую ширину */
+    aspect-ratio: 1 / 1;
+    margin-bottom: 30px;
+    cursor: pointer;
+    overflow: visible;
+  }
+  
+  /* Общие стили для половинок */
+  .pizza-half {
+    position: absolute;
+    top: 0;
+    height: 100%;
+    width: 50%;
+    overflow: hidden; /* Внутри половины картинка режется ровно пополам */
+    transition: transform 0.3s ease, filter 0.3s ease;
+    z-index: 1;
+  }
+  
+  .pizza-half img {
+    position: absolute;
+    top: 0;
+    width: 200%; /* Картинка в 2 раза шире половинки */
+    height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 15px 25px #64431c30);
+    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    transform-origin: center center; /* Масштабирование идет от центра */
+  }
+  
+  /* Левая половинка */
+  .pizza-half.left {
+    left: 0;
+    border-radius: 50% 0 0 50%;
+  }
+  .pizza-half.left img {
+    left: 0;
+  }
+  
+  /* Правая половинка */
+  .pizza-half.right {
+    right: 0;
+    border-radius: 0 50% 50% 0;
+  }
+  .pizza-half.right img {
+    right: 0;
+  }
+  
+  /* Эффект наведения (подсветка активной стороны) */
+  .pizza-half:hover {
+    filter: brightness(1.05);
+    z-index: 2;
+  }
+  
+  /* Разделительная линия */
+  .pizza-divider {
+    position: absolute;
+    left: 50%;
+    top: 5%;
+    height: 90%;
+    width: 2px;
+    background: rgba(0, 0, 0, 0.1);
+    transform: translateX(-50%);
+    z-index: 10;
+    pointer-events: none;
+    border-radius: 2px;
+  }
+  
+  /* --- ПАНЕЛЬ ВЫБОРА ПОД ПИЦЦЕЙ --- */
+  .pizza-picker {
+    display: flex;
+    gap: 30px;
+    width: 100%;
+    max-width: 520px; /* Синхронизировано с шириной пиццы */
+    justify-content: space-between;
+  }
+  
+  .picker-column {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .picker-label {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    letter-spacing: 0.5px;
+  }
+  
+  .picker-options {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  
+  .picker-btn {
+    border: 1px solid var(--line);
+    background: #fff;
+    border-radius: 12px;
+    padding: 8px 12px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+  
+  .picker-btn.active {
+    border-color: var(--red);
+    background: #fff0e9;
+    color: var(--red);
+    box-shadow: 0 0 0 1px var(--red);
+  }
+  
+  /* --- ПРАВАЯ ПАНЕЛЬ --- */
+  .builder-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  
+  .builder-group {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 24px;
+  }
+  
+  .builder-group h3 {
+    margin: 0 0 16px;
+    font-size: 18px;
+    font-weight: 800;
+  }
+  
+  .choice-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  
+  .choice {
+    border: 1px solid var(--line);
+    background: #fdfdfd;
+    padding: 12px 20px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+  
+  .choice.active {
+    border-color: var(--red);
+    background: #fff0e9;
+    color: var(--red);
+  }
+  
+  .added-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  
+  .added-list li {
+    font-size: 14px;
+    padding: 8px 12px;
+    background: #f9f9f9;
+    border-radius: 8px;
+    display: flex;
+    justify-content: space-between;
+  }
+  
+  .added-list li.empty {
+    color: var(--muted);
+    background: transparent;
+    padding: 0;
+  }
+  
+  .builder-total {
+    background: #302720;
+    color: white;
+    padding: 24px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    bottom: 20px;
+    box-shadow: 0 10px 30px rgba(48, 39, 32, 0.3);
+  }
+  
+  .builder-total strong {
+    font-size: 26px;
+  }
+  
+  @media (max-width: 900px) {
+    .builder-layout {
+      grid-template-columns: 1fr;
+    }
+    .pizza-stage {
+      position: relative;
+      top: 0;
+      padding: 30px 20px;
+      min-height: 450px;
+    }
+    .pizza-click-area {
+      width: min(100%, 360px);
+    }
+    .pizza-picker {
+      flex-direction: column;
+      gap: 15px;
+      max-width: 100%;
+    }
+    .builder-total {
+      position: relative;
+      bottom: 0;
+    }
+  }

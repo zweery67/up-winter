@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Конструктор пиццы — PIZZARIO</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/constructor.css">
+</head>
+<body>
+<header class="header"><div class="container header-inner">
+<a href="index.html" class="logo">PIZZA<span>RIO</span><i>.</i></a>
+<nav class="navigation" id="navigation">
+<a href="index.html" class="nav-link">Главная</a><a href="menu.html" class="nav-link">Меню</a><a href="constructor.html" class="nav-link active">Конструктор</a>
+</nav>
+<div class="header-actions"><a href="auth.html" class="account-link" id="accountLink"><span class="account-icon">♙</span><span id="accountText">Войти</span></a><a href="cart.html" class="cart-button"><span>Корзина</span><span class="cart-count" id="cartCount">0</span></a></div>
+</div></header>
+
+<main>
+<section class="page-heading"><div class="container">
+  <span class="eyebrow">ТВОЯ ПИЦЦА — ТВОИ ПРАВИЛА</span>
+  <h1>Собери свою пиццу</h1>
+  <p>Кликни по левой или правой половине пиццы, чтобы изменить её.</p>
+</div></section>
+
+<section class="container builder-layout">
+  
+  <!-- ЛЕВАЯ ЧАСТЬ: ПИЦЦА -->
+  <div class="pizza-stage">
+    <div class="pizza-click-area" id="pizzaArea">
+      <!-- Левая половина (картинка) -->
+      <div class="pizza-half left" data-side="left">
+        <img id="pizzaLeft" src="images/pizzas/margherita.svg" alt="Левая половина">
+      </div>
+      <!-- Правая половина (картинка) -->
+      <div class="pizza-half right" data-side="right">
+        <img id="pizzaRight" src="images/pizzas/four-cheese.svg" alt="Правая половина">
+      </div>
+      
+      <!-- Визуальная разделительная линия -->
+      <div class="pizza-divider"></div>
+    </div>
+    
+    <!-- Подсказки и выбор -->
+    <div class="pizza-picker">
+      <div class="picker-column">
+        <span class="picker-label">Левая сторона</span>
+        <div class="picker-options" id="leftOptions"></div>
+      </div>
+      <div class="picker-column">
+        <span class="picker-label">Правая сторона</span>
+        <div class="picker-options" id="rightOptions"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ПРАВАЯ ЧАСТЬ: ПАНЕЛЬ НАСТРОЕК -->
+  <div class="builder-panel">
+    
+    <div class="builder-group">
+      <h3>Размер пиццы</h3>
+      <div class="choice-row" data-group="size">
+        <button class="choice active" data-value="25" data-price="0">25 см</button>
+        <button class="choice" data-value="30" data-price="150">30 см</button>
+        <button class="choice" data-value="35" data-price="280">35 см</button>
+      </div>
+    </div>
+
+    <div class="builder-group">
+      <h3>Тесто</h3>
+      <div class="choice-row" data-group="dough">
+        <button class="choice active" data-value="Традиционное" data-price="0">Традиционное</button>
+        <button class="choice" data-value="Тонкое" data-price="0">Тонкое</button>
+        <button class="choice" data-value="Сырный бортик" data-price="120">Сырный борт</button>
+      </div>
+    </div>
+
+    <div class="builder-group">
+      <h3>Состав пиццы</h3>
+      <ul id="addedIngredientsList" class="added-list">
+        <li class="empty">Выбери половинки</li>
+      </ul>
+    </div>
+
+    <div class="builder-total">
+      <div><small>Итого</small><strong id="builderPrice">0 ₽</strong></div>
+      <button class="btn btn-primary" id="addCustomPizza">В корзину →</button>
+    </div>
+
+  </div>
+</section>
+</main>
+
+<script src="js/main.js"></script>
+<script src="js/constructor.js"></script>
+</body>
+</html>

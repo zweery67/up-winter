@@ -1,0 +1,24 @@
+.admin-tabs{display:flex;gap:8px;margin-bottom:22px;flex-wrap:wrap}
+.admin-tab{border:1px solid var(--line);background:white;padding:11px 18px;border-radius:30px;font-size:13px;font-weight:700}
+.admin-tab.active{background:var(--red);color:white;border-color:var(--red)}
+.admin-toolbar{display:flex;gap:10px;align-items:center;margin-bottom:18px;flex-wrap:wrap}
+.admin-toolbar select,.admin-toolbar input{padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:white}
+.admin-list{display:grid;gap:14px}
+.admin-card{background:white;border:1px solid var(--line);border-radius:14px;padding:16px}
+.admin-card-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+.admin-card-head b{font-size:14px}
+.admin-meta{font-size:12px;color:var(--muted);margin-top:4px}
+.admin-items{margin-top:10px;border-top:1px solid var(--line);padding-top:10px;font-size:13px}
+.admin-items div{display:flex;justify-content:space-between;padding:3px 0;color:var(--muted)}
+.admin-actions{display:flex;gap:8px;align-items:center;margin-top:12px;flex-wrap:wrap}
+.admin-actions select{padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:white;font-size:12px}
+.admin-actions button{border:1px solid var(--line);background:white;border-radius:8px;padding:8px 12px;font-size:12px;font-weight:700}
+.admin-actions button:hover{border-color:var(--red);color:var(--red)}
+.admin-input{padding:8px 10px;border:1px solid var(--line);border-radius:8px;font-size:13px;width:110px}
+.admin-badge{font-size:11px;font-weight:800;border-radius:20px;padding:5px 11px;white-space:nowrap;background:#f3eeea;color:#8b7f76}
+.badge-new{background:#fff0e9;color:var(--red)}
+.badge-cooking{background:#fff6e0;color:#a57918}
+.badge-delivering{background:#e9f1ff;color:#3159a5}
+.badge-done{background:#f1f7ed;color:#45633f}
+.badge-cancelled{background:#f3eeea;color:#8b7f76}
+.admin-off{opacity:.55}
